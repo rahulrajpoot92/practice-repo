@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <button onclick="send()">Send POST</button>
+
+    <script>
+      function send() {
+        fetch("http://localhost:3000/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ user: "abc" })
+        })
+        .then(res => res.text())
+        .then(data => console.log("Response:", data))
+        .catch(err => console.error("Error:", err));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Bubbling</title>
+</head>
+<body>
+    <div id="parent"style="padding:30px; background:lightblue">button div 
+        <button id="child">click me</button>
+         <button id="child1">click me 1</button>
+         <button id="child2">click me 2</button>
+         <button id="child3">click me 3</button>
+         <button id="child4">click me 4</button>
+         <button id="child5">click me 5</button>
+         <button id="child6">click me 6</button>
+    </div>
+
+    <div id="list" style="padding:30px; background:pink; margin-top: 10px">list div
+        <ul id="ul-list">
+         <li>Apple</li>
+         <li>Banana</li>
+         <li>Mango</li>
+         <li>Orange</li>
+     </ul>
+      </div>
+
+    <script>
+        document.getElementById('child').addEventListener('click', function(){
+            alert("Child button clicked");
+
+            // ✅ Basic Event properties/methods
+            console.log(" event.type: " + event.type);
+            console.log(" event.target: " + event.target);
+            console.log(" event.target: " + event.target.tagName);
+            console.log(" event.currentTarget: " + event.currentTarget);
+            console.log(" event.eventPhase: " + event.eventPhase);
+            console.log(" event.bubbles: " + event.bubbles);
+            console.log(" event.cancelable: " + event.cancelable);
+            console.log(" event.composed: " + event.composed);
+            console.log(" event.isTrusted: " + event.isTrusted);
+            console.log(" event.defaultPrevented: " + event.defaultPrevented);
+            console.log(" event.timeStamp: " + event.timeStamp);
+            console.log(" event.returnValue: " + event.returnValue);
+            console.log(" event.srcElement: " + event.srcElement);
+            console.log(" event.explicitOriginalTarget: " + event.explicitOriginalTarget); // Firefox
+
+            // ✅ Event constants (phases)
+            console.log(" event.NONE: " + event.NONE);
+            console.log(" event.CAPTURING_PHASE: " + event.CAPTURING_PHASE);
+            console.log(" event.AT_TARGET: " + event.AT_TARGET);
+            console.log(" event.BUBBLING_PHASE: " + event.BUBBLING_PHASE);
+
+            // ✅ Useful event methods
+            console.log(" event.preventDefault: " + event.preventDefault);
+            console.log(" event.stopPropagation: " + event.stopPropagation);
+            console.log(" event.stopImmediatePropagation: " + event.stopImmediatePropagation);
+            console.log(" event.composedPath: " + event.composedPath);
+
+            // ✅ If it’s a UIEvent (keyboard, mouse, input, etc.)
+            console.log(" event.detail: " + event.detail);
+            console.log(" event.view: " + event.view);
+
+            // ✅ If it’s a MouseEvent
+            console.log(" event.clientX: " + event.clientX);
+            console.log(" event.clientY: " + event.clientY);
+            console.log(" event.screenX: " + event.screenX);
+            console.log(" event.screenY: " + event.screenY);
+            console.log(" event.button: " + event.button);
+            console.log(" event.buttons: " + event.buttons);
+            console.log(" event.altKey: " + event.altKey);
+            console.log(" event.ctrlKey: " + event.ctrlKey);
+            console.log(" event.shiftKey: " + event.shiftKey);
+            console.log(" event.metaKey: " + event.metaKey);    
+
+        });
+   
+       // 1.adding event listner to each element individually(manually)
+
+        //  document.getElementById('parent').addEventListener('click', function(){
+        //     alert("Parent button clicked");
+            
+        // });
+
+        //  document.body.addEventListener('click', function(){
+        //     alert("Body clicked");
+        // });
+
+        
+        //  document.addEventListener('click', function(){
+        //     alert("Document clicked");
+        // });
+
+
+        // 2.a adding eventlistner to each button through for loop and using tagName
+        //  but it also add eventlisnter one by one for event handing
+
+        // const but = document.getElementsByTagName('button');
+        // for(let i = 0; i < but.length; i++){
+        //     but[i].addEventListener('click',function(){
+        //         alert("button clicked " + this.innerText);
+        //         // alert("Button " + (i) + " clicked");
+        //         // console.log(but[i]);
+        //     })
+        // }
+        // 2.b adding eventlistner to each button through foreach and using querySelectorAll
+        //  but it also add eventlisnter one by one for event handing
+
+        //    document.querySelectorAll('button').forEach((btn,index,button)=>
+        //        btn.addEventListener('click',function(){
+        //          alert("clicked " + index +" "+ this.innerText);
+        //         //   console.log(btn,index,button)
+        //        })
+        //     );
+
+
+            // 3. If we have multiple button or anything and we have to handle event instead of using method 2 
+            // we use to a put a single event handler in parent element which handle the which button is clicked
+           document.getElementById('parent').addEventListener('click',function(){
+           if(event.target.tagName == "BUTTON"){
+              alert("A button is clicked :" + event.target.innerText);
+            //   console.log("event.target.tagName: " + event.target.tagName + " event.target.innerText: " +event.target.innerText);
+            //   console.log(event.target.innerHTML);
+           }
+          });
+
+       
+        // 4 . adding eventlistner to each list through foreach and using querySelectorAll
+        //  but it also add eventlisnter one by one for event handing
+
+        //    document.querySelectorAll('#list li').forEach((lis,index,list)=>{
+        //     lis.addEventListener('click',function(){
+        //         alert("clicked list: " + (index + 1) +" "+ this.innerText);
+        //            console.log(lis,index,list);
+        //     })
+        //    });
+
+          document.getElementById('ul-list').addEventListener('click',function(){
+             
+            if(event.target.tagName == "LI"){
+                alert("list is clicked : " + event.target.innerText);
+                console.log(event.target.tagName);
+            }
+          })
+    </script>
+</body>
+</html

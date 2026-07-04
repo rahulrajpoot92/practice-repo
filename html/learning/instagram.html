@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Instagram — Clone (Login)</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0095f6;
+    --muted:#8e8e8e;
+    --border:#dbdbdb;
+    --bg:#fafafa;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--bg);
+    font-family: 'Roboto', sans-serif;
+  }
+
+  /* container */
+  .container{
+    width:100%;
+    max-width:980px;
+    display:flex;
+    gap:40px;
+    padding:24px;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* left phone area */
+  .phone-wrap{
+    width:380px;
+    position:relative;
+    flex:0 0 380px;
+  }
+
+  .phone-frame{
+    width:100%;
+    display:block;
+    user-select:none;
+  }
+
+  /* inner phone screenshots area (positioned on top of frame) */
+  .screen{
+    position:absolute;
+    top:24px; /* tuned to frame used */
+    left:116px;
+    width:248px;
+    height:425px;
+    border-radius:6px;
+    overflow:hidden;
+    background:#111;
+    box-shadow:0 2px 12px rgba(0,0,0,0.12);
+  }
+
+  .screen img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  /* simple fade/slide carousel */
+  .screen .slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transform:scale(.98);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .screen .slide.active{ opacity:1; transform:scale(1); }
+
+  /* right auth area */
+  .auth{
+    width:340px;
+    flex:0 0 340px;
+  }
+
+  .card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:28px 36px;
+    text-align:center;
+    margin-bottom:12px;
+  }
+
+  .logo{
+    width:175px;
+    margin-bottom:18px;
+    user-select:none;
+  }
+
+  input{
+    width:100%;
+    padding:10px 12px;
+    margin:8px 0;
+    font-size:14px;
+    border:1px solid var(--border);
+    border-radius:4px;
+    background:#fafafa;
+  }
+
+  button{
+    width:100%;
+    padding:10px 12px;
+    margin-top:8px;
+    border-radius:4px;
+    border:none;
+    background:var(--blue);
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+  }
+  button:active{ transform:translateY(1px) }
+
+  .or-line{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:14px 0;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .or-line .line{ flex:1; height:1px; background:var(--border) }
+
+  .switch{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:16px;
+    text-align:center;
+    font-size:14px;
+  }
+  .switch b{ color:var(--blue); cursor:pointer }
+
+  footer{
+    margin-top:18px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    width:100%;
+  }
+
+  /* responsive */
+  @media (max-width:920px){
+    .container{ flex-direction:column; align-items:center; gap:18px }
+    .phone-wrap{ display:none } /* hide phone on small */
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT: phone mockup + slideshow -->
+  <div class="phone-wrap" aria-hidden="true">
+    <!-- this is a neutral phone/frame PNG that is allowed to be hotlinked -->
+    <img class="phone-frame" src="https://i.imgur.com/WHt1S2e.png" alt="phone frame (mockup)">
+
+    <div class="screen" id="screen">
+      <!-- slides below are using public placeholder images (works reliably) -->
+      <div class="slide active"><img src="https://picsum.photos/248/425?image=1050" alt="slide1"></div>
+      <div class="slide"><img src="https://picsum.photos/248/425?image=1027" alt="slide2"></div>
+      <div class="slide"><img src="https://picsum.photos/248/425?image=1011" alt="slide3"></div>
+      <div class="slide"><img src="https://picsum.photos/248/425?image=1003" alt="slide4"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: login/signup -->
+  <div class="auth">
+
+    <!-- LOGIN CARD -->
+    <div class="card" id="loginCard">
+      <!-- Instagram-like SVG logo (not copyrighted photo content) -->
+      <img class="logo" src="data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 551 110'><text x='0' y='80' font-family='Arial, Helvetica, sans-serif' font-size='70' fill='%23000'>Instagram</text></svg>" alt="logo">
+
+      <input id="loginUser" type="text" placeholder="Phone number, username or email" autocomplete="username">
+      <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+      <button id="loginBtn">Log In</button>
+
+      <div class="or-line" style="margin-top:14px">
+        <div class="line"></div>
+        <div>OR</div>
+        <div class="line"></div>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">
+        <span style="font-weight:600;color:#385185;cursor:pointer">Log in with Facebook</span>
+      </div>
+    </div>
+
+    <!-- SIGNUP SWITCH -->
+    <div class="switch" id="signupSwitch">
+      Don't have an account? <b id="showSignup">Sign up</b>
+    </div>
+
+    <!-- HIDDEN SIGNUP CARD -->
+    <div class="card" id="signupCard" style="display:none;margin-top:14px">
+      <img class="logo" src="data:image/svg+xml;utf8,
+        <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 551 110'><text x='0' y='80' font-family='Arial, Helvetica, sans-serif' font-size='70' fill='%23000'>Instagram</text></svg>" alt="logo">
+
+      <input id="signEmail" type="email" placeholder="Email" autocomplete="email">
+      <input id="signUser" type="text" placeholder="Username" autocomplete="username">
+      <input id="signPass" type="password" placeholder="Password" autocomplete="new-password">
+      <button id="signupBtn">Sign Up</button>
+    </div>
+
+    <div class="switch" id="loginSwitch" style="display:none;margin-top:6px">
+      Have an account? <b id="showLogin">Log in</b>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div style="margin-bottom:6px">Get the app.</div>
+  <div style="display:flex;gap:8px;justify-content:center">
+    <!-- small store badges (hotlink-safe) -->
+    <img src="https://i.imgur.com/0v7Jm6Z.png" alt="app store" style="height:40px;user-select:none">
+    <img src="https://i.imgur.com/iW6pZb8.png" alt="play store" style="height:40px;user-select:none">
+  </div>
+</footer>
+
+<script>
+/* --- simple carousel for left phone slides --- */
+(function(){
+  const slides = Array.from(document.querySelectorAll('.screen .slide'));
+  let idx = 0;
+  function show(i){
+    slides.forEach((s,si)=> s.classList.toggle('active', si===i));
+  }
+  setInterval(()=>{ idx = (idx+1)%slides.length; show(idx); }, 2500);
+})();
+
+/* --- auth logic stored in localStorage (single user) --- */
+(function(){
+  const loginBtn = document.getElementById('loginBtn');
+  const signupBtn = document.getElementById('signupBtn');
+  const showSignupBtn = document.getElementById('showSignup');
+  const showLoginBtn = document.getElementById('showLogin');
+
+  function showSignup(){
+    document.getElementById('signupCard').style.display = 'block';
+    document.getElementById('signupSwitch').style.display = 'none';
+    document.getElementById('loginCard').style.display = 'none';
+    document.getElementById('loginSwitch').style.display = 'block';
+  }
+  function showLogin(){
+    document.getElementById('signupCard').style.display = 'none';
+    document.getElementById('signupSwitch').style.display = 'block';
+    document.getElementById('loginCard').style.display = 'block';
+    document.getElementById('loginSwitch').style.display = 'none';
+  }
+
+  showSignupBtn.addEventListener('click', showSignup);
+  showLoginBtn.addEventListener('click', showLogin);
+
+  signupBtn.addEventListener('click', function(){
+    const email = document.getElementById('signEmail').value.trim();
+    const username = document.getElementById('signUser').value.trim();
+    const pass = document.getElementById('signPass').value;
+    if(!email||!username||!pass){ alert('Please fill all fields'); return; }
+    const user = { email, username, password: pass };
+    localStorage.setItem('ig-user', JSON.stringify(user));
+    alert('Account created. Please login.');
+    showLogin();
+  });
+
+  loginBtn.addEventListener('click', function(){
+    const username = document.getElementById('loginUser').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    const saved = JSON.parse(localStorage.getItem('ig-user'));
+    if(!saved){ alert('No account found. Please sign up.'); return; }
+    if((username===saved.username || username===saved.email) && pass===saved.password){
+      alert('Login successful!');
+      // put your post-login behavior here
+    } else {
+      alert('Invalid username/email or password');
+    }
+  });
+})();
+</script>
+</body>
+</html>

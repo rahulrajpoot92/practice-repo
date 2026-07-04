@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <Style>
+
+        /* Universal Selector */
+        *{
+            background-color: greenyellow;
+        }
+        /* Element selector */
+        p {
+            color: rgb(212, 17, 179);
+        }
+     
+
+        div {
+            color:red;
+            background-color: skyblue;
+        }
+ 
+         /* class Selector */
+        .textsize{
+            font-size: 30px;
+        }
+
+        .textcolor{
+            color: rgb(200, 200, 17);
+        }
+        .textsize.textcolor{
+            background-color: dimgray ;
+        }
+
+         .item{
+            background-color: blue;
+        }
+        
+        /* ID Selector */
+        #unique{
+            font-size: 30px;
+            background-color: crimson;
+        }
+        
+        /* Grouping selector */
+
+        h2,div,h3{
+            color: pink;
+            background-color: lightgoldenrodyellow;
+        }
+       
+          /* Combinator Selector 
+
+          Descendant Selector  */
+          div p span {
+            color: red;
+          }
+ 
+           /* children Selector */
+          div>p>span{
+            color: pink;
+          }
+      
+          /* Attribute Selector */
+           a[target="_blank"]{
+            color:Red;
+           }
+            a[href= "https://www.instagram.com"]{
+            color:blue;
+           }
+
+    </Style>
+</head>
+<body>
+  
+    <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+    Tempore error aut quo, sequi nobis beatae cupiditate asperiores 
+    ullam ex adipisci explicabo neque voluptatibus id obcaecati repudiandae
+     libero porro ab unde.</P>
+   
+       <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+    Tempore error aut quo, sequi nobis beatae cupiditate asperiores 
+    ullam ex adipisci explicabo neque voluptatibus id obcaecati repudiandae
+     libero porro ab unde.
+    </P>
+
+
+     <div>
+       <h1>First Heading</h1>
+       <p>
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+         Laboriosam enim vel nobis maiores minima corporis quos numquam dicta, 
+         quo, et debitis autem doloribus blanditiis libero? Alias illum ratione 
+         doloremque blanditiis.
+       </p>
+     </div>
+
+         
+        <!-- Class Selector -->
+       <p class="textsize" class="backcolor">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+         Laboriosam enim vel nobis maiores minima corporis quos numquam dicta, 
+         quo, et debitis autem doloribus blanditiis libero? Alias illum ratione 
+         doloremque blanditiis.
+       </p>
+
+         <p class="textsize textcolor">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+         Laboriosam enim vel nobis maiores minima corporis quos numquam dicta, 
+         quo, et debitis autem doloribus blanditiis libero? Alias illum ratione 
+         doloremque blanditiis.
+       </p>
+
+         <p class="textcolor">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+         Laboriosam enim vel nobis maiores minima corporis quos numquam dicta, 
+         quo, et debitis autem doloribus blanditiis libero? Alias illum ratione 
+         doloremque blanditiis.
+       </p>
+
+       <!-- ID selector -->
+        <!-- ID selector override the class selector -->
+       <h1>unique selector</h1>
+       <p id="unique" class="item">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+         Laboriosam enim vel nobis maiores minima corporis quos numquam dicta, 
+         quo, et debitis autem doloribus blanditiis libero? Alias illum ratione 
+         doloremque blanditiis.
+       </p>
+
+        <!-- Grouping Selector -->
+       <h2>This is Grouping selector</h2>
+       <div>Hii,This is me</div>
+       <h3>Hii,its you</h3>
+
+
+       <!-- Combinator Selector -->
+        <!-- Descendant Selector -->
+
+        <div>
+          <p> 
+            <span> this is children</span>
+          </p>
+        </div>
+
+        <div>
+          <span>
+            <p>
+                <span>This is Descendant</span>
+            
+            </p>
+          </span>
+        </div>
+
+        <!-- Attribute Selector -->
+
+        <a href="https://www.google.in" target="_blank">Google</a>
+        <a href="https://www.instagram.com">Instagram</a>
+        <a href="https://www.netflix.com">Netflix</a>
+</body>
+</html>

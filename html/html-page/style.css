@@ -1,0 +1,38 @@
+li {
+    list-style: none;
+}
+
+.welcomeImage>img{
+    height: 800px;
+    width: 1500px;
+}
+
+.footer{
+    height: 50px;
+    background-color: black;
+    color: white;
+}
+
+.footer>p{
+    font-size: 15px;
+}
+
+.nav,ul{
+    display: flex;
+    justify-content:space-between;
+       gap: 20PX;
+   
+}
+
+
+
+.container{
+  display: flex;                     
+  justify-content: space-between;
+  align-items: center;
+                
+}
+.skills{
+  text-align: center;
+  border-radius: 8px;
+}

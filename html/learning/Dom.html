@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="demo">Hello World
+        <span>its,Me inside the para</span>
+    </p>
+    <script>
+        const para = document.getElementById('demo');
+        console.log(para);
+        console.log(para.nodeName);
+        console.log(para.nodeType);
+        console.log(para.nodeValue);
+        console.log(para.childNodes);
+        console.log(para.firstChild);
+        console.log(para.lastChild);
+        console.log(para.children);
+        console.log(para.firstElementChild);
+
+        const newChild = document.createElement('li');
+        para.appendChild(newChild);
+        para.prepend(newChild);
+        console.log(para);
+
+        const span = document.querySelector('#demo span');
+      
+        const input = document.createElement('input');
+        input.type = "text";
+        input.value = span.textContent;
+        
+        para.replaceChild(input,span);
+    </script>
+</body>
+</html>
+

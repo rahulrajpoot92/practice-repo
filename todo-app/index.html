@@ -1,0 +1,40 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO APP</title>
+      <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h2>TODO APP</h2>
+    <div id="task-input">
+    <label for="user-task">Write your Task:</label>
+    <input type="text" id="user-task" placeholder="Enter your task" required>
+    <button type="button" id="add-task" aria-label="add-task">Add Task</button>
+   </div>
+   
+     <ul id="task-list"></ul>
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+<!-- Document
+ └── html
+      └── body
+           └── ul#task-list
+                ├── li.incompleted
+                │    ├── span.task-text
+                │    │    └── "Learn JavaScript"   ← Text Node
+                │    ├── button.editBtn
+                │    │    └── "✏️"                ← Text Node
+                │    └── button.deleteBtn
+                │         └── "❌"                ← Text Node
+                └── li.incompleted
+                     ├── span.task-text
+                     │    └── "Build Project"    ← Text Node
+                     ├── button.editBtn
+                     │    └── "✏️"                ← Text Node
+                     └── button.deleteBtn
+                          └── "❌"                ← Text Node -->

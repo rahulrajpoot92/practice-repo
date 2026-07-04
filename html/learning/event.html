@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+   <!-- code 1 - inline js in for event handling -->
+
+<h2> this is a Heading 2</h2>
+<button type="button" onclick="document.getElementById('demo1').innerHTML = Date()">Code 1:</button>
+<p id="demo1"></p>
+
+ <!-- code 2- non-inline js in for event handling -->
+
+ <h2> this is a Heading 2</h2>
+<button type="button" onclick="displayDate()">code 2:</button>
+
+<script>
+  function displayDate(){
+    document.getElementById('demo2').innerHTML = Date();
+  }
+</script>
+<p id="demo2"></p>
+
+ <!-- code 3- non-inline js in for event handling -->
+
+ <h2> this is a Heading 2</h2>
+<button type="button" id="btn">code 3:</button>
+
+<script>
+ document.getElementById('btn').onclick = displayDateCode;
+
+ function displayDateCode() {
+ document.getElementById('demo3').innerHTML = Date();
+ }
+</script>
+<p id="demo3"></p>
+
+<!-- code 4 - mouseover and mouseout. -->
+
+<h1>JavaScript HTML Events</h1>
+<h2>The onmouseover Attribute</h2>
+
+<p onmouseover="mOver()" onmouseout="mOut()" 
+style="background-color:pink ;width:120px;height:20px;padding:40px;" id="demo">
+Mouse Over Me</p>
+
+<script>
+function mOver() {
+  document.getElementById('demo').innerHTML = "Thank You";
+}
+
+function mOut() {
+   document.getElementById('demo').innerHTML = "Mouse Over Me";
+}
+</script>
+
+ 
+<!-- code 5- Event listner  --> 
+
+ <button id="my-btn">click me:</button>
+ <script>
+const btn = document.getElementById("my-btn");
+
+function sayHi() {
+  alert("Hi!");
+}
+
+// Add the event listener
+btn.addEventListener("click", sayHi);
+
+// Remove the event listener
+btn.removeEventListener("click", sayHi);
+</script>
+
+<!--Code 6 - Event Bubbling and addeventlistner-->
+
+<button id="bt">try:</button>
+<p id="para"></p>
+<script>
+  let p1 = 5;
+  let p2 = 8;
+  document.getElementById('bt').addEventListener("click",function(){
+   myMultiply(p1,p2);
+   console.log(event.type);
+  });
+
+  function myMultiply(a ,b){
+    document.getElementById('para').innerHTML = a * b;
+  }
+</script>
+ <!-- code 7 - creating a new html element - A paragraph elemant -->
+  
+<h2>JavaScript HTML DOM</h2>
+<p>Add a new HTML Element.</p>
+
+<div id="div1">
+<p id="p1">This is a paragraph.</p>
+<p id="p2">This is another paragraph.</p>
+</div>
+<script>
+  const paraNode = document.createElement('p');
+  paraNode.id ="newParaNode";
+
+  const textNode = document.createTextNode('this is me text of new node');
+  paraNode.appendChild(textNode);
+  const division = document.getElementById('div1');
+  const para1 = document.getElementById('p1');
+   division.insertBefore(paraNode,para1);
+  // division.appendChild(paraNode);
+
+  const para2 = document.getElementById('p2');
+  para2.remove();
+
+  // document.getElementById('newParaNode').innerHTML ="para text changes";
+  </script>
+</body>
+</html>
+
+
+
+ 
